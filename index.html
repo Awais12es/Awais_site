@@ -1,122 +1,193 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kahf Food Club</title>
 <style>
-body { margin: 0; font-family: Georgia, serif; background: #111; color: #fff; }
-.curtain { position: fixed; top: 0; width: 50%; height: 100%; background: linear-gradient(90deg, #5c0000, #8b0000); transition: 2.5s ease-in-out; z-index: 10; cursor: pointer; }
-.left { left: 0; }
-.right { right: 0; }
-.open .left { left: -50%; }
-.open .right { right: -50%; }
-.intro { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 36px; color: #f4d03f; z-index: 9; }
-header { background: #d4a017; color: #111; text-align: center; padding: 16px; font-size: 22px; font-weight: bold; }
-.section { padding: 16px; }
-h2 { color: #f4d03f; border-bottom: 1px solid #444; padding-bottom: 6px; }
-.item { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dotted #333; }
-.form input, .form select { width: 100%; padding: 10px; margin: 6px 0; box-sizing: border-box; }
-.btn { background: #25d366; color: white; border: none; padding: 12px; width: 100%; font-size: 16px; cursor: pointer; border-radius: 6px; }
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#222}
+.curtain{position:fixed;top:0;width:50%;height:100%;background:linear-gradient(90deg,#5c0000,#8b0000);transition:2.5s ease-in-out;z-index:50;cursor:pointer}
+.left{left:0}.right{right:0}
+.open .left{left:-50%}.open .right{right:-50%}
+.curtain-text{position:fixed;top:45%;width:100%;text-align:center;color:#f4d03f;font-size:26px;z-index:51}
+header{background:#d4a017;color:#111;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+header h1{margin:0;font-size:22px}
+.cart-btn{background:#111;color:#f4d03f;border:none;padding:8px 14px;border-radius:6px;font-weight:bold;cursor:pointer}
+section{padding:24px 20px}
+h2{color:#b8860b;border-bottom:3px solid #d4a017;padding-bottom:6px}
+.deal-grid,.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{border:1px solid #e5e5e5;border-radius:10px;padding:14px;background:#fafafa}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0 0 10px;font-size:13px;color:#666}
+.price{font-weight:bold;color:#b8860b}
+.add{background:#d4a017;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;font-weight:bold;margin-top:8px}
+.cart-box{max-width:600px;border:2px solid #d4a017;border-radius:10px;padding:14px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dotted #ccc;padding:8px 0;gap:10px}
+.del{background:#c00;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer}
+.total{font-weight:bold;font-size:18px;margin-top:12px}
+.order-form{max-width:600px;display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.order-form input,.order-form select,.order-form textarea{padding:10px;font-size:15px;border:1px solid #ccc;border-radius:6px}
+.wa-btn{background:#25d366;color:#fff;border:none;padding:12px;font-size:16px;font-weight:bold;border-radius:6px;cursor:pointer}
+footer{background:#111;color:#ccc;text-align:center;padding:18px;font-size:13px}
 </style>
 </head>
-<body onload="setTimeout(openCurtain, 1500)">
-<div class="intro" id="intro">Kahf Food Club</div>
+<body>
+
 <div class="curtain left" onclick="openCurtain()"></div>
 <div class="curtain right" onclick="openCurtain()"></div>
-
-<header>Kahf Food Club | Delivery: 03228739309</header>
-
-<div class="section">
-<h2>Fries</h2>
-<div class="item"><span>Masala Fries</span><span>Rs. 220</span></div>
-<div class="item"><span>Garlic Mayo Fries</span><span>Rs. 300</span></div>
-<div class="item"><span>Loaded Fries</span><span>Rs. 650</span></div>
-<div class="item"><span>Simple Fries (Small)</span><span>Rs. 200</span></div>
-<div class="item"><span>Simple Fries (Medium)</span><span>Rs. 350</span></div>
-<div class="item"><span>Simple Fries (Large)</span><span>Rs. 600</span></div>
-
-<h2>Shawarma</h2>
-<div class="item"><span>King Ford Shawarma</span><span>Rs. 220</span></div>
-<div class="item"><span>Cheese Shawarma</span><span>Rs. 270</span></div>
-<div class="item"><span>Zinger Shawarma</span><span>Rs. 400</span></div>
-<div class="item"><span>Zinger + Cheese Shawarma</span><span>Rs. 450</span></div>
-
-<h2>Paratha</h2>
-<div class="item"><span>Chicken Paratha</span><span>Rs. 299</span></div>
-<div class="item"><span>Chicken Cheese Paratha</span><span>Rs. 349</span></div>
-<div class="item"><span>Zinger Paratha</span><span>Rs. 450</span></div>
-<div class="item"><span>Zinger Cheese Paratha</span><span>Rs. 500</span></div>
-
-<h2>Pasta</h2>
-<div class="item"><span>Crunchy Pasta</span><span>Rs. 700</span></div>
-<div class="item"><span>Flaming Pasta</span><span>Rs. 700</span></div>
-<div class="item"><span>Macaroni Pasta</span><span>Rs. 700</span></div>
-
-<h2>Burgers</h2>
-<div class="item"><span>Zinger Burger</span><span>Rs. 400</span></div>
-<div class="item"><span>Zinger Cheese Burger</span><span>Rs. 450</span></div>
-<div class="item"><span>Patty Burger</span><span>Rs. 350</span></div>
-<div class="item"><span>Patty Cheese Burger</span><span>Rs. 400</span></div>
-<div class="item"><span>Double Patty Cheese</span><span>Rs. 500</span></div>
-<div class="item"><span>Fish Burger</span><span>Rs. 650</span></div>
-<div class="item"><span>Big Beast</span><span>Rs. 600</span></div>
-<div class="item"><span>Grill Cheese Burger</span><span>Rs. 600</span></div>
-<div class="item"><span>Tower Zinger</span><span>Rs. 600</span></div>
-<div class="item"><span>KFC Spe. Chicken Burger</span><span>Rs. 300</span></div>
-
-<h2>Sandwich</h2>
-<div class="item"><span>Mexican Sandwich</span><span>Rs. 550</span></div>
-<div class="item"><span>Pizza Sandwich</span><span>Rs. 399</span></div>
-<div class="item"><span>Tikka Sandwich</span><span>Rs. 399</span></div>
-<div class="item"><span>Club Sandwich</span><span>Rs. 399</span></div>
-
-<h2>Wrap</h2>
-<div class="item"><span>Zinger Wrap</span><span>Rs. 550</span></div>
-<div class="item"><span>Fajita Wrap</span><span>Rs. 500</span></div>
-<div class="item"><span>Grill Wrap</span><span>Rs. 650</span></div>
-<div class="item"><span>Behari Wrap</span><span>Rs. 550</span></div>
-<div class="item"><span>2 in 1 Wrap (Zinger + Fajita)</span><span>Rs. 600</span></div>
-
-<h2>Side Lines</h2>
-<div class="item"><span>Oven Baked Wings</span><span>Rs. 400 / Rs. 750</span></div>
-<div class="item"><span>Simple Wings</span><span>Rs. 350 / Rs. 650</span></div>
-<div class="item"><span>Finger Fish</span><span>Rs. 750 / Rs. 1450</span></div>
-<div class="item"><span>Chipotle Wings</span><span>Rs. 400 / Rs. 750</span></div>
-<div class="item"><span>Nuggets</span><span>Rs. 350 / Rs. 650</span></div>
-<div class="item"><span>Oven Baked Chest</span><span>Rs. 450</span></div>
-<div class="item"><span>Crispy Chest</span><span>Rs. 450</span></div>
+<div class="curtain-text" id="curtainText">
+<div style="font-size:34px;font-weight:bold">Welcome to Kahf Food Club</div>
+<div style="font-size:16px;margin-top:10px">Click anywhere to open the curtain</div>
 </div>
 
-<div class="section form">
-<h2>Order on WhatsApp</h2>
-<input id="name" placeholder="Aapka naam">
-<input id="address" placeholder="Delivery address">
-<select id="item">
-<option>Zinger Burger</option>
-<option>Zinger Cheese Burger</option>
-<option>Masala Fries</option>
-<option>Zinger Shawarma</option>
-<option>Chicken Paratha</option>
-<option>Crunchy Pasta</option>
-<option>Zinger Wrap</option>
-<option>Club Sandwich</option>
-</select>
-<input id="qty" type="number" value="1" min="1">
-<button class="btn" onclick="sendOrder()">WhatsApp par order karein</button>
+<header>
+<h1>KAHF FOOD CLUB</h1>
+<button class="cart-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Cart (<span id="count">0</span>)</button>
+</header>
+
+<section>
+<h2>Deals</h2>
+<div class="deal-grid" id="dealGrid"></div>
+</section>
+
+<section>
+<h2>Menu</h2>
+<div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section id="order">
+<h2>Your Cart</h2>
+<div class="cart-box">
+<div id="cartItems"><p>Your cart is empty.</p></div>
+<div class="total">Total: <span id="total">Rs. 0</span></div>
 </div>
+
+<form class="order-form" id="orderForm">
+<input name="name" placeholder="Your Name" required>
+<textarea name="address" placeholder="Delivery Address" required></textarea>
+<button class="wa-btn" type="submit">Order on WhatsApp</button>
+</form>
+</section>
+
+<footer>
+Delivery: 0322-8739309 | Old Sabzi Mandi, Vahova Road, Taunsa Sharif<br>
+© 2026 Kahf Food Club
+</footer>
 
 <script>
-function openCurtain() {
-document.body.classList.add('open');
-document.getElementById('intro').style.display = 'none';
+const deals = [
+["Deal 1","1 Zinger + 1 Regular Next",450],
+["Deal 2","1 Zinger + 1 Club Sandwich + 2 Regular Next",900],
+["Deal 3","3 Zinger + Small Fries + 1 Ltr Next",1500],
+["Deal 4","Taunsa Extreme M + 5 Nuggets + Small Fries + 1 Ltr Next",2000],
+["Deal 5","5 Zinger + 10 Pc Wings + 1.5 Ltr Next",2750],
+["Deal 6","2 Regular Pizza M + 12 Pc Wings + 1.5 Ltr Next",2800],
+["Deal 7","Crunchy Extreme L + Crunchy Extreme M + Drinks",4000],
+["Deal 8","8 Zinger + 1.5 Ltr Next + 1 Ltr Next",3400],
+["Deal 9","2 Regular Pizza L + 10 Pc Wings + 2 1.5 Ltr Next",3600],
+["Deal 10","10 Pc Wings + Zinger Wrap + 1 Ltr Next",1300],
+["Deal 11","2 in 1 Wrap + 10 Pc Nuggets + 1 Ltr Next",1900],
+["Deal 12","Regular Pizza S + 5 Pc Wings + Regular Next",900],
+["Deal 13","10 Pc Chipotle Wings + Fries Medium + 2 Regular Next",1150],
+["Deal 14","2 Crunchy Pasta + Zinger Wrap + 1 Ltr Next",2000],
+["Deal 15","10 Shawarma + Large Fries + 2 1 Ltr Next",2900]
+];
+
+const menu = [
+["Burgers","Zinger Burger",400],["Burgers","Zinger Cheese Burger",450],["Burgers","Patty Burger",350],
+["Burgers","Patty Cheese Burger",400],["Burgers","Double Patty Cheese",500],["Burgers","Fish Burger",650],
+["Burgers","Big Beast",600],["Burgers","Grill Cheese Burger",600],["Burgers","Tower Zinger",600],["Burgers","KFC Special Chicken Burger",300],
+["Sandwiches","Mexican Sandwich",550],["Sandwiches","Pizza Sandwich",399],["Sandwiches","Tikka Sandwich",399],["Sandwiches","Club Sandwich",399],
+["Wraps","Zinger Wrap",550],["Wraps","Fajita Wrap",500],["Wraps","Grill Wrap",650],["Wraps","Behari Wrap",550],["Wraps","2 in 1 Wrap",600],
+["Fries","Masala Fries",220],["Fries","Garlic Mayo Fries",300],["Fries","Loaded Fries",650],["Fries","Simple Fries Small",200],["Fries","Simple Fries Medium",350],["Fries","Simple Fries Large",600],
+["Shawarma","King Ford Shawarma",220],["Shawarma","Cheese Shawarma",270],["Shawarma","Zinger Shawarma",400],["Shawarma","Zinger + Cheese Shawarma",450],
+["Paratha","Chicken Paratha",299],["Paratha","Chicken Cheese Paratha",349],["Paratha","Zinger Paratha",450],["Paratha","Zinger Cheese Paratha",500],
+["Pasta","Crunchy Pasta",700],["Pasta","Flaming Pasta",700],["Pasta","Macaroni Pasta",700],
+["Sides","Oven Baked Wings 5 pc",400],["Sides","Oven Baked Wings 10 pc",750],["Sides","Simple Wings 5 pc",350],["Sides","Simple Wings 10 pc",650],
+["Sides","Finger Fish 5 pc",750],["Sides","Finger Fish 10 pc",1450],["Sides","Chipotle Wings 5 pc",400],["Sides","Chipotle Wings 10 pc",750],
+["Sides","Nuggets 5 pc",350],["Sides","Nuggets 10 pc",650],["Sides","Oven Baked Chest",450],["Sides","Crispy Chest",450],
+["Shakes","KFC Special Health Voucher",450],["Shakes","Power Plus Shake",450],["Shakes","Khoya Khajoor",400],["Shakes","Nutella Shake",500],
+["Shakes","Oreo Crumble Bliss",360],["Shakes","Heer Ranjha Love Story",400],["Shakes","Love Story 2.0",350],["Shakes","Cold Coffee",400],
+["Shakes","Vanilla Ice Cream Shake",350],["Shakes","Pistachio Ice Cream Shake",400],["Shakes","Mango Magic Shake",350],["Shakes","Kulfa Magic Shake",400],
+["Shakes","Chocolate Ice Cream Shake",350],["Shakes","Strawberry Ice Cream Shake",350],
+["Beverages","Mint Margarita",250],["Beverages","Lemonade Refreshment",250],["Beverages","Fresh Lime Spark",160],
+["Ice Cream","Ice Cream Medium",220],["Ice Cream","Ice Cream Large",320],
+["Pizza","Crunchy Extreme Small",1000],["Pizza","Crunchy Extreme Medium",1500],["Pizza","Crunchy Extreme Large",2300],
+["Pizza","Peri Peri Extreme",900],["Pizza","White Castle Extreme",1400],["Pizza","Taunsa Extreme",2100],
+["Pizza","Peri Peri Deep Dish",1000],["Pizza","Texas BBQ Deep Dish",1450],["Pizza","Taunsa Delight Deep Dish",2450],
+["Pizza","Cheese Stuffer",800],["Pizza","Thin Crust",1400],["Pizza","Behari Kabab Pizza",1800],
+["Pizza","Tikka Pizza Small",500],["Pizza","Tikka Pizza Medium",1000],["Pizza","Tikka Pizza Large",1400],
+["Pizza","Fajita Pizza Small",500],["Pizza","Fajita Pizza Medium",1000],["Pizza","Fajita Pizza Large",1400],
+["Pizza","Sicilian Pizza",500],["Pizza","Supreme Pizza",1000],["Pizza","Hot & Spicy Pizza",1400],["Pizza","Tandoori Pizza",1000],
+["Extras","Chicken & Cheese Topping Small",200],["Extras","Chicken & Cheese Topping Medium",300],["Extras","Chicken & Cheese Topping Large",400],
+["Extras","Mayo Mustard Sauce",80],["Extras","Peri Peri Sauce",100]
+];
+
+const money = n => "Rs. " + Number(n).toLocaleString("en-PK");
+let cart = [];
+
+document.getElementById("dealGrid").innerHTML = deals.map(d =>
+`<div class="card"><h3>${d[0]}</h3><p>${d[1]}</p><span class="price">${money(d[2])}</span><br><button class="add" onclick="addToCart('${d[0]}: ${d[1]}', ${d[2]})">Add to Cart</button></div>`
+).join("");
+
+document.getElementById("menuGrid").innerHTML = menu.map(m =>
+`<div class="card"><h3>${m[1]}</h3><p>${m[0]}</p><span class="price">${money(m[2])}</span><br><button class="add" onclick="addToCart('${m[1]}', ${m[2]})">Add to Cart</button></div>`
+).join("");
+
+function addToCart(name, price){
+const found = cart.find(i => i.name === name);
+if(found) found.qty++;
+else cart.push({name, price, qty:1});
+renderCart();
 }
-function sendOrder() {
-var n = document.getElementById('name').value;
-var a = document.getElementById('address').value;
-var i = document.getElementById('item').value;
-var q = document.getElementById('qty').value;
-var msg = "Order: " + i + " x" + q + "%0AName: " + encodeURIComponent(n) + "%0AAddress: " + encodeURIComponent(a);
+
+function changeQty(index, delta){
+cart[index].qty += delta;
+if(cart[index].qty <= 0) cart.splice(index,1);
+renderCart();
+}
+
+function removeItem(index){
+cart.splice(index,1);
+renderCart();
+}
+
+function renderCart(){
+const box = document.getElementById("cartItems");
+if(cart.length === 0){
+box.innerHTML = "<p>Your cart is empty.</p>";
+} else {
+box.innerHTML = cart.map((i,idx) =>
+`<div class="cart-row">
+<div><b>${i.name}</b><br><small>${money(i.price)} x ${i.qty} = ${money(i.price*i.qty)}</small></div>
+<div>
+<button class="del" onclick="changeQty(${idx},-1)">-</button>
+<button class="del" onclick="changeQty(${idx},1)">+</button>
+<button class="del" onclick="removeItem(${idx})">Delete</button>
+</div>
+</div>`).join("");
+}
+const count = cart.reduce((s,i)=>s+i.qty,0);
+const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+document.getElementById("count").textContent = count;
+document.getElementById("total").textContent = money(total);
+}
+
+function openCurtain(){
+document.body.classList.add("open");
+document.getElementById("curtainText").style.display = "none";
+}
+
+document.getElementById("orderForm").addEventListener("submit", e => {
+e.preventDefault();
+if(cart.length === 0){ alert("Please add items to your cart first."); return; }
+const f = new FormData(e.target);
+const items = cart.map(i => `${i.name} x${i.qty}`).join(", ");
+const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+const msg = `Kahf Food Club Order%0AName: ${f.get("name")}%0AAddress: ${f.get("address")}%0AItems: ${items}%0ATotal: Rs. ${total}`;
 window.open("https://wa.me/923228739309?text=" + msg, "_blank");
-}
+});
 </script>
 
 </body>
