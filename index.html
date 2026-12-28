@@ -10,7 +10,7 @@ body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#222}
 .curtain{position:fixed;top:0;width:50%;height:100%;background:linear-gradient(90deg,#5c0000,#8b0000);transition:2.5s ease-in-out;z-index:50;cursor:pointer}
 .left{left:0}.right{right:0}
 .open .left{left:-50%}.open .right{right:-50%}
-.curtain-text{position:fixed;top:45%;width:100%;text-align:center;color:#f4d03f;font-size:26px;z-index:51}
+.curtain-text{position:fixed;top:45%;width:100%;text-align:center;color:#f4d03f;font-size:26px;z-index:51;pointer-events:none}
 header{background:#d4a017;color:#111;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
 header h1{margin:0;font-size:22px}
 .cart-btn{background:#111;color:#f4d03f;border:none;padding:8px 14px;border-radius:6px;font-weight:bold;cursor:pointer}
@@ -22,12 +22,14 @@ h2{color:#b8860b;border-bottom:3px solid #d4a017;padding-bottom:6px}
 .card p{margin:0 0 10px;font-size:13px;color:#666}
 .price{font-weight:bold;color:#b8860b}
 .add{background:#d4a017;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;font-weight:bold;margin-top:8px}
-.cart-box{max-width:600px;border:2px solid #d4a017;border-radius:10px;padding:14px}
-.cart-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dotted #ccc;padding:8px 0;gap:10px}
-.del{background:#c00;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer}
-.total{font-weight:bold;font-size:18px;margin-top:12px}
-.order-form{max-width:600px;display:flex;flex-direction:column;gap:10px;margin-top:16px}
-.order-form input,.order-form select,.order-form textarea{padding:10px;font-size:15px;border:1px solid #ccc;border-radius:6px}
+.cart-box{max-width:520px;border:2px solid #d4a017;border-radius:10px;padding:14px;margin-top:20px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dotted #ccc;gap:8px}
+.cart-row button{background:#eee;border:none;padding:4px 10px;border-radius:4px;cursor:pointer}
+.totals{margin-top:12px;font-size:15px}
+.totals div{display:flex;justify-content:space-between;padding:4px 0}
+.grand{font-weight:bold;font-size:17px;color:#b8860b}
+.order-form{max-width:520px;display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.order-form input,.order-form textarea{padding:10px;font-size:15px;border:1px solid #ccc;border-radius:6px}
 .wa-btn{background:#25d366;color:#fff;border:none;padding:12px;font-size:16px;font-weight:bold;border-radius:6px;cursor:pointer}
 footer{background:#111;color:#ccc;text-align:center;padding:18px;font-size:13px}
 </style>
@@ -43,7 +45,7 @@ footer{background:#111;color:#ccc;text-align:center;padding:18px;font-size:13px}
 
 <header>
 <h1>KAHF FOOD CLUB</h1>
-<button class="cart-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Cart (<span id="count">0</span>)</button>
+<button class="cart-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Cart</button>
 </header>
 
 <section>
@@ -60,9 +62,14 @@ footer{background:#111;color:#ccc;text-align:center;padding:18px;font-size:13px}
 <h2>Your Cart</h2>
 <div class="cart-box">
 <div id="cartItems"><p>Your cart is empty.</p></div>
-<div class="total">Total: <span id="total">Rs. 0</span></div>
+<div class="totals">
+<div><span>Subtotal</span><span id="subtotal">Rs. 0</span></div>
+<div><span>Delivery Charges</span><span>Rs. 70</span></div>
+<div class="grand"><span>Total</span><span id="grandTotal">Rs. 70</span></div>
+</div>
 </div>
 
+<h2 style="margin-top:30px">Order on WhatsApp</h2>
 <form class="order-form" id="orderForm">
 <input name="name" placeholder="Your Name" required>
 <textarea name="address" placeholder="Delivery Address" required></textarea>
@@ -76,6 +83,8 @@ Delivery: 0322-8739309 | Old Sabzi Mandi, Vahova Road, Taunsa Sharif<br>
 </footer>
 
 <script>
+const DELIVERY = 70;
+
 const deals = [
 ["Deal 1","1 Zinger + 1 Regular Next",450],
 ["Deal 2","1 Zinger + 1 Club Sandwich + 2 Regular Next",900],
@@ -124,16 +133,8 @@ const menu = [
 ["Extras","Mayo Mustard Sauce",80],["Extras","Peri Peri Sauce",100]
 ];
 
-const money = n => "Rs. " + Number(n).toLocaleString("en-PK");
 let cart = [];
-
-document.getElementById("dealGrid").innerHTML = deals.map(d =>
-`<div class="card"><h3>${d[0]}</h3><p>${d[1]}</p><span class="price">${money(d[2])}</span><br><button class="add" onclick="addToCart('${d[0]}: ${d[1]}', ${d[2]})">Add to Cart</button></div>`
-).join("");
-
-document.getElementById("menuGrid").innerHTML = menu.map(m =>
-`<div class="card"><h3>${m[1]}</h3><p>${m[0]}</p><span class="price">${money(m[2])}</span><br><button class="add" onclick="addToCart('${m[1]}', ${m[2]})">Add to Cart</button></div>`
-).join("");
+const money = n => "Rs. " + Number(n).toLocaleString("en-PK");
 
 function addToCart(name, price){
 const found = cart.find(i => i.name === name);
@@ -158,21 +159,28 @@ const box = document.getElementById("cartItems");
 if(cart.length === 0){
 box.innerHTML = "<p>Your cart is empty.</p>";
 } else {
-box.innerHTML = cart.map((i,idx) =>
+box.innerHTML = cart.map((i, idx) =>
 `<div class="cart-row">
-<div><b>${i.name}</b><br><small>${money(i.price)} x ${i.qty} = ${money(i.price*i.qty)}</small></div>
-<div>
-<button class="del" onclick="changeQty(${idx},-1)">-</button>
-<button class="del" onclick="changeQty(${idx},1)">+</button>
-<button class="del" onclick="removeItem(${idx})">Delete</button>
-</div>
+<span>${i.name} x${i.qty}<br><small>${money(i.price * i.qty)}</small></span>
+<span>
+<button onclick="changeQty(${idx},-1)">-</button>
+<button onclick="changeQty(${idx},1)">+</button>
+<button onclick="removeItem(${idx})">Delete</button>
+</span>
 </div>`).join("");
 }
-const count = cart.reduce((s,i)=>s+i.qty,0);
-const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
-document.getElementById("count").textContent = count;
-document.getElementById("total").textContent = money(total);
+const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+document.getElementById("subtotal").textContent = money(subtotal);
+document.getElementById("grandTotal").textContent = money(subtotal + DELIVERY);
 }
+
+document.getElementById("dealGrid").innerHTML = deals.map(d =>
+`<div class="card"><h3>${d[0]}</h3><p>${d[1]}</p><span class="price">${money(d[2])}</span><br><button class="add" onclick="addToCart('${d[0]}: ${d[1]}', ${d[2]})">Add to Cart</button></div>`
+).join("");
+
+document.getElementById("menuGrid").innerHTML = menu.map(m =>
+`<div class="card"><h3>${m[1]}</h3><p>${m[0]}</p><span class="price">${money(m[2])}</span><br><button class="add" onclick="addToCart('${m[1]}', ${m[2]})">Add to Cart</button></div>`
+).join("");
 
 function openCurtain(){
 document.body.classList.add("open");
@@ -183,11 +191,13 @@ document.getElementById("orderForm").addEventListener("submit", e => {
 e.preventDefault();
 if(cart.length === 0){ alert("Please add items to your cart first."); return; }
 const f = new FormData(e.target);
-const items = cart.map(i => `${i.name} x${i.qty}`).join(", ");
-const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
-const msg = `Kahf Food Club Order%0AName: ${f.get("name")}%0AAddress: ${f.get("address")}%0AItems: ${items}%0ATotal: Rs. ${total}`;
+const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+const items = cart.map(i => `${i.name} x${i.qty} = Rs. ${i.price*i.qty}`).join("%0A");
+const msg = `Kahf Food Club Order%0AName: ${f.get("name")}%0AAddress: ${f.get("address")}%0A%0A${items}%0A%0ASubtotal: Rs. ${subtotal}%0ADelivery: Rs. ${DELIVERY}%0ATotal: Rs. ${subtotal + DELIVERY}`;
 window.open("https://wa.me/923228739309?text=" + msg, "_blank");
 });
+
+renderCart();
 </script>
 
 </body>
